@@ -4,7 +4,7 @@ import { PiStudentBold } from "react-icons/pi";
 import { LuFolderCode } from "react-icons/lu";
 import { FaCode } from "react-icons/fa6";
 import { motion } from "framer-motion";
-import imagemportifolio from "../../assets/imagemportifolio.jpeg"
+import imagemportifolio from "../../assets/imagemportifolio.png"
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
 
