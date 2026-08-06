@@ -9,7 +9,7 @@ const CONTACT_MESSAGE_FIELDS = {
   message: "Mensagem: ",
 }
 
-// Apenas criando um modelo para o email
+// Apenas criando um modelo para o email além de deixar o código mais limpo, você pode criar um modelo de email mais bonito e organizado, com HTML e CSS, para enviar o email de contato.
 const generateEmailBeautifull = (body: EmailData) => {
 
   const stringData = Object.entries(body).reduce((str, [key, value]) => {
@@ -144,7 +144,7 @@ export async function POST(req: Request) {
   }
 
 
-  if ( !body.data.email || !body.data.message || !body.data.subject) {
+  if (!body.data.email || !body.data.message || !body.data.subject) {
     return NextResponse.json({ message: "Preencha todos os campos" }, { status: 400 })
   }
   try {
