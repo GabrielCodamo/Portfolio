@@ -5,12 +5,7 @@ import Link from "next/link";
 import { motion } from 'framer-motion'
 
 import { useState } from "react"
-import Dropdown from "@/components/Dropdown";
-
-interface NavItem {
-  title: string
-  href: string
-}
+import Dropdown, { type NavItem } from "@/components/Dropdown";
 
 const navItems: NavItem[] = [
   {
@@ -51,7 +46,7 @@ export default function Header() {
             >
               <span className="font-bold text-xl text-orange-500">Gabriel</span>
             </Link>
-            <Dropdown />
+            <Dropdown items={navItems} activeItem={activeItem} onSelect={setActiveItem} />
           </div>
           <nav className=" ml-auto h-full hidden sm:flex gap-4 sm:gap-6 items-center justify-center border-orange-500">
             <div className="flex flex-1 items-center justify-end space-x-2 md:justify-center md:space-x-4">
