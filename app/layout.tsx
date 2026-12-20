@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-br" className="overflow-y-auto 
+    <html lang="pt-br" className="overflow-y-auto scroll-smooth lg:snap-y lg:snap-mandatory 
       [&::-webkit-scrollbar]:w-2
       [&::-webkit-scrollbar-track]:bg-zinc-800
       [&::-webkit-scrollbar-thumb]:rounded-full
@@ -28,7 +28,7 @@ export default function RootLayout({
       dark:[&::-webkit-scrollbar-track]:bg-zinc-800
       dark:[&::-webkit-scrollbar-thumb]:bg-orange-600">
       <body
-        className={`${bungeeTint.variable}antialiased ` } suppressHydrationWarning
+        className={`${bungeeTint.variable} antialiased`} suppressHydrationWarning
       >
         {children}
         <Toaster />

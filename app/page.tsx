@@ -16,8 +16,11 @@ export default function Home() {
         <SectionAbout />
         <SectionSkills />
         <SectionProjects/>
-        <SectionContact/>
-        <Footer />
+        {/* Contato + Footer formam juntos a última "tela" */}
+        <div className="flex min-h-dvh flex-col snap-start">
+          <SectionContact/>
+          <Footer />
+        </div>
     </div>
   );
 }

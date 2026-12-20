@@ -1,5 +1,6 @@
 import { ProjectCard } from "../project-card";
 import { Separator } from "@/components/ui/separator";
+import SectionContainer from "@/components/SectionContainer";
 
 import { motion } from "framer-motion";
 // import CarouselMobile from "@/components/Carouselmobile";
@@ -54,8 +55,15 @@ const ProjectCardData: ProjectCardProps[] = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="pt-27 pb-40">
-      <div className="flex flex-col justify-center items-center">
+    <SectionContainer id="projects">
+      <motion.span
+        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-zinc-900/30 px-3 py-1 text-xs font-semibold text-[#f9f9f9] backdrop-blur-sm"
+        initial={{ opacity: 0, y: -60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}>
+        {ProjectCardData.length} projetos em destaque
+      </motion.span>
+      <div className="flex w-full flex-col justify-center items-center">
         <div className="flex items-center justify-center text-center">
           <div className="w-80">
             <Separator className="my-4" />
@@ -145,6 +153,6 @@ export default function Projects() {
           </div>
         </div>
       </div>
-    </section >
+    </SectionContainer>
   )
 }

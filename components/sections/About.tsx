@@ -7,10 +7,11 @@ import { motion } from "framer-motion";
 import imagemportifolio from "../../assets/imagemportifolio.png"
 import Image from "next/image";
 import { Separator } from "@/components/ui/separator";
+import SectionContainer from "@/components/SectionContainer";
 
 export default function About() {
   return (
-    <section id="about" className="w-full pt-30 pb-73 lg:pt-27 lg:pb-45">
+    <SectionContainer id="about">
       <div className="flex items-center justify-center text-center ">
         <div className="w-80">
           <Separator className="my-4" />
@@ -92,6 +93,6 @@ export default function About() {
           </div>
         </div>
       </div>
-    </section>
+    </SectionContainer>
   )
 }

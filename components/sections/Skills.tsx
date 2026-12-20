@@ -13,10 +13,11 @@ import typescript from "../../assets/typescript.svg"
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image"
 import { Separator } from "@/components/ui/separator";
+import SectionContainer from "@/components/SectionContainer";
 
 export default function Skills() {
   return (
-    <section id="skills" className="w-full flex justify-center pt-27 lg:pt-27 lg:pb-40">
+    <SectionContainer id="skills">
       <div className="container ">
         <div className="flex flex-col items-center justify-center text-center">
           <div className="space-y-2 flex justify-center items-center">
@@ -212,6 +213,6 @@ export default function Skills() {
           </div>
         </div>
       </div>
-    </section >
+    </SectionContainer>
   )
 }

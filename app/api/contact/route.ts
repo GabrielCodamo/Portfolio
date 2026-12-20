@@ -1,166 +1,137 @@
 import { NextResponse } from "next/server"
-import nodemailer from "nodemailer";
+import nodemailer from "nodemailer"
 
-type EmailData = typeof CONTACT_MESSAGE_FIELDS
+import { contactFormSchema, type ContactFormData } from "@/lib/validations/contact"
 
-const CONTACT_MESSAGE_FIELDS = {
-  email: "Email: ",
-  subject: "Assunto: ",
-  message: "Mensagem: ",
-}
+// ---------------------------------------------------------------------------
+// Rate limit simples em memória: no máximo RATE_LIMIT envios por IP a cada RATE_WINDOW_MS.
+// Observação: em ambiente serverless (ex.: Vercel) a memória não é compartilhada entre
+// instâncias, então isso é uma proteção básica. Para algo robusto use Upstash/Redis.
+// ---------------------------------------------------------------------------
+const RATE_LIMIT = 3
+const RATE_WINDOW_MS = 10 * 60 * 1000
+const requestsByIp = new Map<string, number[]>()
 
-// Apenas criando um modelo para o email além de deixar o código mais limpo, você pode criar um modelo de email mais bonito e organizado, com HTML e CSS, para enviar o email de contato.
-const generateEmailBeautifull = (body: EmailData) => {
+function isRateLimited(ip: string) {
+  const now = Date.now()
+  const recent = (requestsByIp.get(ip) ?? []).filter((time) => now - time < RATE_WINDOW_MS)
 
-  const stringData = Object.entries(body).reduce((str, [key, value]) => {
-    return str += `${CONTACT_MESSAGE_FIELDS[key as keyof EmailData]}: ${value} <br/>`
-  }, "")
-
-  const htmlData = Object.entries(body).reduce((str, [key, val]) => {
-    return str += `<h1 class="form-heading" align="left">${CONTACT_MESSAGE_FIELDS[key as keyof EmailData]}</h1>
-    <p class="form-answer align="left">${val}</p>`
-  }, "")
-
-  return {
-    text: stringData,
-    html: `<!DOCTYPE html>
-            <html> 
-              <head> 
-                <title></title>
-                <meta charset="utf-8"/> <meta name="viewport" content="width=device-width, initial-scale=1"/> <meta http-equiv="X-UA-Compatible" content="IE=edge"/> 
-                <style type="text/css"> 
-                  body, 
-                  table, 
-                  td, 
-                  a{
-                    -webkit-text-size-adjust: 100%; 
-                    -ms-text-size-adjust: 100%;
-                    }
-                  table{
-                    border-collapse: collapse !important;
-                  }
-                  body{
-                    height: 100% !important; 
-                    margin: 0 !important; 
-                    padding: 0 !important; 
-                    width: 100% !important;
-                    }
-                  @media screen and (max-width: 525px){
-                    .wrapper{
-                    width: 100% !important; 
-                    max-width: 100% !important;
-                  }
-                    .responsive-table{
-                      width: 100% !important;
-                    }
-                    .padding{
-                      padding: 10px 5% 15px 5% !important;
-                    }
-                    .section-padding{
-                      padding: 0 15px 50px 15px !important;
-                    }
-                  }
-                  .form-container{
-                    margin-bottom: 24px; 
-                    padding: 20px; 
-                    border: 1px dashed #ccc;
-                  }
-                  .form-heading{
-                    color: #2a2a2a; 
-                    font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; 
-                    font-weight: 400; 
-                    text-align: left; 
-                    line-height: 20px; 
-                    font-size: 18px; margin: 0 0 8px; 
-                    padding: 0; 
-                    font-weight: bold; 
-                  }
-                  .form-answer{
-                    color: #2a2a2a; 
-                    font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif; 
-                    font-weight: 300; 
-                    text-align: left; 
-                    line-height: 20px; 
-                    font-size: 16px;
-                    margin: 0 0 24px; 
-                    padding: 0;
-                  }div[style*="margin: 16px 0;"]{
-                    margin: 0 !important;
-                  }
-                </style> 
-                </head> 
-                  <body style="margin: 0 !important; padding: 0 !important; background: #fff"> 
-                    <div style=" display: none; font-size: 1px; color: #fefefe; line-height: 1px;  max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; " ></div>
-                      <table border="0" cellpadding="0" cellspacing="0" width="100%"> 
-                        <tr> 
-                          <td bgcolor="#ffffff" align="center" style="padding: 10px 15px 30px 15px" class="section-padding" > 
-                      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 500px" class="responsive-table" > 
-                        <tr> 
-                          <td> 
-                            <table width="100%" border="0" cellspacing="0" cellpadding="0"> <tr> <td> <table width="100%" border="0" cellspacing="0" cellpadding="0" > 
-                              <tr> 
-                                <td style=" padding: 0 0 0 0; font-size: 16px; line-height: 25px; color: #232323; " class="padding message-content" > 
-                                  <h2>Nova Mensagem de Contato</h2> 
-                                    <div class="form-container">
-                                      ${htmlData}
-                                    </div>
-                                </td>
-                              </tr>
-                            </table> 
-                          </td>
-                        </tr>
-                      </table> 
-                  </td>
-                </tr>
-              </table> 
-            </td>
-        </tr>
-    </table> 
-  </body>
-  </html>>`,
+  if (recent.length >= RATE_LIMIT) {
+    requestsByIp.set(ip, recent)
+    return true
   }
+
+  recent.push(now)
+  requestsByIp.set(ip, recent)
+  return false
 }
 
-const email = process.env.GMAIL_USER;
-const pass = process.env.GMAIL_PASS
+function getClientIp(req: Request) {
+  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    || req.headers.get("x-real-ip")
+    || "unknown"
+}
+
+// Escapa caracteres especiais para que o texto do visitante nunca vire HTML no e-mail.
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
+const FIELD_LABELS: Record<"email" | "subject" | "message", string> = {
+  email: "E-mail",
+  subject: "Assunto",
+  message: "Mensagem",
+}
+
+function buildEmail({ email, subject, message }: ContactFormData) {
+  const fields = { email, subject, message }
+
+  const text = Object.entries(fields)
+    .map(([key, value]) => `${FIELD_LABELS[key as keyof typeof fields]}: ${value}`)
+    .join("\n")
+
+  const htmlFields = Object.entries(fields)
+    .map(([key, value]) => `
+      <h3 style="margin:0 0 6px;font-size:15px;color:#2a2a2a;">${FIELD_LABELS[key as keyof typeof fields]}</h3>
+      <p style="margin:0 0 20px;font-size:15px;line-height:22px;color:#2a2a2a;white-space:pre-wrap;">${escapeHtml(value)}</p>`)
+    .join("")
+
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /></head>
+  <body style="margin:0;padding:24px;background:#f4f4f5;font-family:Helvetica,Arial,sans-serif;">
+    <div style="max-width:520px;margin:0 auto;background:#ffffff;border-radius:12px;padding:24px;border-top:4px solid #ea580c;">
+      <h2 style="margin:0 0 20px;color:#18181b;">Nova mensagem do portfólio</h2>
+      ${htmlFields}
+    </div>
+  </body>
+</html>`
+
+  return { text, html }
+}
+
+const GMAIL_USER = process.env.GMAIL_USER
+const GMAIL_PASS = process.env.GMAIL_PASS
 
 export async function POST(req: Request) {
+  if (!GMAIL_USER || !GMAIL_PASS) {
+    console.error("[contact] GMAIL_USER/GMAIL_PASS não configurados")
+    return NextResponse.json({ message: "Serviço de e-mail indisponível" }, { status: 500 })
+  }
 
-  const body = await req.json()
+  if (isRateLimited(getClientIp(req))) {
+    return NextResponse.json(
+      { message: "Muitas mensagens em pouco tempo. Tente novamente mais tarde." },
+      { status: 429 }
+    )
+  }
+
+  let body: unknown
+  try {
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ message: "Requisição inválida" }, { status: 400 })
+  }
+
+  // Validação no servidor com o mesmo schema do formulário (nunca confie só no front-end).
+  const parsed = contactFormSchema.safeParse((body as { data?: unknown })?.data)
+  if (!parsed.success) {
+    return NextResponse.json(
+      { message: "Dados inválidos", errors: parsed.error.flatten().fieldErrors },
+      { status: 400 }
+    )
+  }
+
+  // Honeypot preenchido = bot. Responde como sucesso para não dar pistas, mas não envia nada.
+  if (parsed.data.website) {
+    return NextResponse.json({ message: "Success" }, { status: 201 })
+  }
 
   const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
     service: "gmail",
-    auth: {
-      user: email,
-      pass
-    }
+    auth: { user: GMAIL_USER, pass: GMAIL_PASS },
   })
 
-  const mailOptions = {
-    from: email,
-    to: email,
-  }
+  // Remove quebras de linha do assunto para evitar injeção de cabeçalhos no e-mail.
+  const safeSubject = parsed.data.subject.replace(/[\r\n]+/g, " ")
 
-
-  if (!body.data.email || !body.data.message || !body.data.subject) {
-    return NextResponse.json({ message: "Preencha todos os campos" }, { status: 400 })
-  }
   try {
     await transporter.sendMail({
-      ...mailOptions,
-      ...generateEmailBeautifull(body.data),
-      subject: `Nova Mensagem de Contato: ${body.data.subject}`,
+      from: GMAIL_USER,
+      to: GMAIL_USER,
+      replyTo: parsed.data.email,
+      subject: `Nova Mensagem de Contato: ${safeSubject}`,
+      ...buildEmail(parsed.data),
     })
-    return NextResponse.json({ message: "Success", }, { status: 201 })
+    return NextResponse.json({ message: "Success" }, { status: 201 })
   } catch (error) {
-    console.log(error)
-    return NextResponse.json({ message: error }, { status: 400 })
+    // O erro detalhado fica só no log do servidor; o cliente recebe uma mensagem genérica.
+    console.error("[contact] Falha ao enviar e-mail:", error)
+    return NextResponse.json({ message: "Não foi possível enviar a mensagem" }, { status: 500 })
   }
-
-  // Aqui você pode adicionar a lógica para enviar o e-mail
-  // Essa função de Response necessita ser existir para funcionar o route handler
-  // Aqui você pode adicionar a lógica para enviar o e-m
-  return NextResponse.json({ message: "Ok", }, { status: 201 })
 }
