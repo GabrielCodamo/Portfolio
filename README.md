@@ -1,4 +1,4 @@
-<h1 align="center">Portfólio — Gabriel de Paula</h1>
+<h1 align="center">Portfólio — Gabriel Vieiralves</h1>
 
 <p align="center">
   Portfólio pessoal desenvolvido com <strong>Next.js</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong> e <strong>Framer Motion</strong>,<br/>
@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="LINK_DO_DEPLOY">🔗 Ver site no ar</a> ·
-  <a href="https://www.linkedin.com/in/gabriel-de-paula-vieiralves-274a0421b/">LinkedIn</a> ·
+  <a href="https://portfolio-2026-gabrielcodamos-projects.vercel.app/">🔗 Ver site no ar</a> ·
+  <a href="https://www.linkedin.com/in/gabriel-vieiralves">LinkedIn</a> ·
   <a href="https://github.com/GabrielCodamo">GitHub</a>
 </p>
 
@@ -109,9 +109,9 @@ Acesse [http://localhost:3000](http://localhost:3000).
 
 ## 📬 Contato
 
-**Gabriel de Paula**
+**Gabriel Vieiralves**
 
-- LinkedIn: [gabriel-de-paula-vieiralves](https://www.linkedin.com/in/gabriel-de-paula-vieiralves-274a0421b/)
+- LinkedIn: [gabriel-vieiralves](https://www.linkedin.com/in/gabriel-vieiralves)
 - GitHub: [@GabrielCodamo](https://github.com/GabrielCodamo)
 
 Ou use o formulário de contato do próprio site 😉

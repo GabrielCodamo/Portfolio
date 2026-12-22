@@ -1,5 +1,5 @@
 import { IoLogoJavascript } from "react-icons/io";
-import { SiMongodb, SiNextdotjs, SiPrisma } from "react-icons/si";
+import { SiGit, SiMongodb, SiNextdotjs, SiPostgresql, SiPrisma, SiReacthookform, SiShadcnui, SiZod } from "react-icons/si";
 import { RiTailwindCssFill } from "react-icons/ri";
 import { FaNodeJs } from "react-icons/fa6";
 import { FaCss3Alt, FaHtml5, FaReact } from "react-icons/fa";
@@ -14,6 +14,32 @@ import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image"
 import { Separator } from "@/components/ui/separator";
 import SectionContainer from "@/components/SectionContainer";
+import { cn } from "@/lib/utils";
+
+interface Skill {
+  name: string
+  card: string
+  icon: React.ReactNode
+}
+
+// A ordem aqui é a ordem dos cartões na tela
+const skills: Skill[] = [
+  { name: "React", card: "bg-blue-400/90 border-blue-400 shadow-blue-400", icon: <FaReact className="w-10 h-10 text-blue-400/80" /> },
+  { name: "Next.js", card: "bg-black border-zinc-950 shadow-zinc-950", icon: <SiNextdotjs className="w-9 h-9 text-black" /> },
+  { name: "TypeScript", card: "bg-blue-600 border-blue-600 shadow-blue-600", icon: <Image src={typescript} className="w-9 h-9" alt="" /> },
+  { name: "Tailwind CSS", card: "bg-indigo-600/90 border-indigo-600 shadow-indigo-600", icon: <RiTailwindCssFill className="w-8 h-8 text-indigo-600/90" /> },
+  { name: "shadcn/ui", card: "bg-zinc-800 border-zinc-800 shadow-zinc-800", icon: <SiShadcnui className="w-8 h-8 text-zinc-800" /> },
+  { name: "React Hook Form", card: "bg-pink-600/90 border-pink-600 shadow-pink-600", icon: <SiReacthookform className="w-8 h-8 text-pink-600/90" /> },
+  { name: "Zod", card: "bg-blue-900/90 border-blue-900 shadow-blue-900", icon: <SiZod className="w-9 h-9 text-blue-900/90" /> },
+  { name: "Prisma ORM", card: "bg-cyan-900/90 border-cyan-900 shadow-cyan-900", icon: <SiPrisma className="w-9 h-9 text-cyan-900/90" /> },
+  { name: "PostgreSQL", card: "bg-sky-700/90 border-sky-700 shadow-sky-700", icon: <SiPostgresql className="w-9 h-9 text-sky-700/90" /> },
+  { name: "MongoDB", card: "bg-green-500/90 border-green-500 shadow-green-500", icon: <SiMongodb className="w-9 h-9 text-green-500/90" /> },
+  { name: "Node.js", card: "bg-emerald-600/90 border-emerald-600 shadow-emerald-600", icon: <FaNodeJs className="w-9 h-9 text-emerald-600/90" /> },
+  { name: "Git", card: "bg-orange-700/90 border-orange-700 shadow-orange-700", icon: <SiGit className="w-9 h-9 text-orange-700/90" /> },
+  { name: "JavaScript", card: "bg-amber-400/90 border-amber-400 shadow-amber-400", icon: <IoLogoJavascript className="w-7 h-7 text-amber-400" /> },
+  { name: "HTML5", card: "bg-red-500/90 border-red-500 shadow-red-500", icon: <FaHtml5 className="w-10 h-10 text-red-600/90" /> },
+  { name: "CSS3", card: "bg-blue-800/90 border-blue-800 shadow-blue-800", icon: <FaCss3Alt className="w-10 h-10 text-blue-800/80" /> },
+]
 
 export default function Skills() {
   return (
@@ -37,179 +63,26 @@ export default function Skills() {
             </div>
           </div>
           <div className="mx-auto w-full grid max-w-5xl items-center gap-6 pb-12 pt-5 xl:grid-cols-5 lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2">
-            <div className="flex justify-center">
-              <Card className="bg-red-500/90 border-red-500 shadow-red-500 xl:w-full lg:w-full md:w-full w-80">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 1 * 0.1 }} >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <FaHtml5 className="w-10 h-10 text-red-600/90" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">HTML5</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-blue-800/90 border-blue-800 shadow-blue-800 xl:w-full lg:w-full md:w-full w-80 ">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center "
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 2 * 0.1 }}
-                  >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <FaCss3Alt className="w-10 h-10 text-blue-800/80" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">CSS3</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-amber-400/90 border-amber-400 shadow-amber-400 xl:w-full lg:w-full md:w-full w-80 ">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center "
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 3 * 0.1 }}
-                  >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <IoLogoJavascript className="w-7 h-7 text-amber-400" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">JavaScript</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-blue-600 border-blue-600 shadow-blue-600 xl:w-full lg:w-full md:w-full w-80">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center "
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 4 * 0.1 }}
-                  >
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <Image src={typescript} className="w-9 h-9 " alt="Typescript imagem" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">TypeScript</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-blue-400/90 border-blue-400 shadow-blue-400 xl:w-full lg:w-full md:w-full w-80">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 5 * 0.1 }}>
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <FaReact className="w-10 h-10 text-blue-400/80" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">React.js</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-black border-zinc-950 shadow-zinc-950 xl:w-full lg:w-full md:w-full w-80 ">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 6 * 0.1 }}>
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <SiNextdotjs className="w-9 h-9 text-black" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">Next.js</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-indigo-600/90 border-indigo-600 shadow-indigo-600 xl:w-full lg:w-full md:w-full w-80  ">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 7 * 0.1 }}>
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <RiTailwindCssFill className="w-8 h-8 text-indigo-600/90" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">Tailwind.css</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-emerald-600/90 border-emerald-600 shadow-emerald-600 xl:w-full lg:w-full md:w-full w-80 ">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 8 * 0.1 }}>
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9] ">
-                      <FaNodeJs className="w-9 h-9 text-emerald-600/90" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">Node.js</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-cyan-900/90 border-cyan-900 shadow-cyan-900 xl:w-full lg:w-full md:w-full w-80">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 9 * 0.1 }}>
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <SiPrisma className="w-9 h-9 text-cyan-900/90" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">PrismaORM</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="flex justify-center">
-              <Card className="bg-green-500/90 border-green-500 shadow-green-500 xl:w-full lg:w-full md:w-full w-80 ">
-                <CardContent className="p-6">
-                  <motion.div
-                    className="flex flex-col items-center space-y-1"
-                    initial={{ opacity: 0, x: -100 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -100 }}
-                    transition={{ duration: 0.15, delay: 10 * 0.1 }}>
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
-                      <SiMongodb className="w-9 h-9 text-green-500/90" />
-                    </div>
-                    <h3 className="text-xl text-[#f9f9f9] font-bold">MongoDB</h3>
-                  </motion.div>
-                </CardContent>
-              </Card>
-            </div>
+            {skills.map(({ name, card, icon }, index) => (
+              <div key={name} className="flex justify-center">
+                <Card className={cn("xl:w-full lg:w-full md:w-full w-80", card)}>
+                  <CardContent className="px-2 py-3">
+                    <motion.div
+                      className="flex flex-col items-center space-y-1"
+                      initial={{ opacity: 0, x: -100 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -100 }}
+                      transition={{ duration: 0.15, delay: (index + 1) * 0.1 }}
+                    >
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f9f9f9]">
+                        {icon}
+                      </div>
+                      <h3 className="text-xl text-[#f9f9f9] font-bold">{name}</h3>
+                    </motion.div>
+                  </CardContent>
+                </Card>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -10,7 +10,7 @@ const bungeeTint = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Gabriel Vieiralves | Desenvolvedor Front-end Júnior",
   description: "Gerando um portfolio com Next.js e tailwindcss",
 };
 

@@ -21,7 +21,7 @@ const socialLinks = [
   {
     label: "LinkedIn",
     description: "Vamos nos conectar",
-    href: "https://www.linkedin.com/in/gabriel-de-paula-vieiralves-274a0421b/",
+    href: "https://www.linkedin.com/in/gabriel-vieiralves",
     icon: SlSocialLinkedin,
   },
   {

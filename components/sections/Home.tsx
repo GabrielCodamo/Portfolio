@@ -44,13 +44,10 @@ export default function HomePage() {
           <div className="flex flex-col items-center justify-center lg:block space-y-4">
             <div className="flex flex-col w-70 sm:w-full lg:block sm:space-y-2 justify-center items-center">
               <h1 className=" justify-center text-3xl text-gray-950 font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                Olá, Sou o <span className="text-[#f9f9f9] text-shadow-amber-950 text-shadow-lg/30">Gabriel <span className="hidden sm:inline">de Paula</span></span>
+                Olá, sou o <span className="text-[#f9f9f9] text-shadow-amber-950 text-shadow-lg/30">Gabriel Vieiralves</span>
               </h1>
-              <p className="hidden sm:flex text-[#f9f9f9] text-lg font-bold max-w-135 mt-3 ml-2 " >
-                Sou um desenvolvedor web apaixonado por criar interfaces intuitivas e visualmente atraentes. Gosto de desenvolver minhas aplicações usando as tecnologias HTML, CSS e JavaScript utilizando o Next.js.
-              </p>
-              <p className="flex sm:hidden text-[#f9f9f9] text-lg font-bold max-w-135 mt-3 ml-2 " >
-                Sou um desenvolvedor web apaixonado por criar interfaces intuitivas e visualmente atraentes.
+              <p className="text-[#f9f9f9] text-lg font-bold max-w-135 mt-3 ml-2 " >
+                Desenvolvedor front-end júnior. Crio aplicações web com React, Next.js e TypeScript, do formulário validado à integração com banco de dados. Moro em Manaus (AM) e estou disponível para trabalho remoto.
               </p>
             </div>
             <div className="flex flex-col justify-center items-center lg:items-start">
@@ -73,13 +70,13 @@ export default function HomePage() {
                     <span className="sr-only">GitHub</span>
                   </Button>
                 </Link>
-                <Link href="https://www.linkedin.com/in/gabriel-de-paula-vieiralves-274a0421b/" target="_blank" rel="noreferrer">
+                <Link href="https://www.linkedin.com/in/gabriel-vieiralves" target="_blank" rel="noreferrer">
                   <Button className="cursor-pointer rounded-full w-10.5 h-10.5 sm:w-9.5 sm:h-9.5 hover:bg-amber-600 bg-transparent border-1  hover:border-1 hover:border-orange-800 hover:text-[#f9f9f9]" size="icon">
                     <SlSocialLinkedin className="w-5 h-5" />
                     <span className="sr-only">LinkedIn</span>
                   </Button>
                 </Link>
-                <Link href="https://mail.google.com/mail/u/0/?ogbl#inbox?compose=new" target="_blank" rel="noreferrer">
+                <Link href="mailto:gabrielcodamo123@gmail.com">
                   <Button className="cursor-pointer rounded-full hover:bg-amber-600 w-10.5 h-10.5 sm:w-9.5 sm:h-9.5  bg-transparent border-1  hover:border-1 hover:border-orange-800 hover:text-[#f9f9f9]" variant="ghost" size="icon">
                     <CiMail className="w-5 h-5" />
                     <span className="sr-only">Email</span>

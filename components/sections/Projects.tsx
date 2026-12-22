@@ -21,36 +21,35 @@ interface ProjectCardProps {
   title: string
   description: string
   tags: string[]
-  demoUrl: string
+  demoUrl?: string
   githubUrl: string
   imageUrl: number
 }
 
 const ProjectCardData: ProjectCardProps[] = [
   {
+    title: "Lista de Tarefas com Banco de Dados",
+    description: "Aplicação completa de tarefas, com filtros por status, busca e calendário de prazos. Usa Server Components, Server Actions e formulários validados com Zod.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Prisma", "PostgreSQL", "Zod"],
+    demoUrl: "https://todolist-with-database.vercel.app/",
+    githubUrl: "https://github.com/GabrielCodamo/todolist-with-database",
+    imageUrl: 3,
+  },
+  {
+    title: "Sistema de Login e Cadastro",
+    description: "Cadastro e login com NextAuth, senhas protegidas com hash bcrypt e dados em MongoDB via Prisma.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "NextAuth", "Prisma", "MongoDB"],
+    demoUrl: "https://loginnext-gabrielcodamos-projects.vercel.app",
+    githubUrl: "https://github.com/GabrielCodamo/loginnext",
+    imageUrl: 2,
+  },
+  {
     title: "Lista de Compras",
-    description: "Uma aplicação simples de lista de compras.",
-    tags: ["React", "Tailwind", "Vite", "Shadcn-UI"],
-    demoUrl: "#",
+    description: "Lista de compras simples, feita em React com Vite.",
+    tags: ["React", "Vite", "Tailwind CSS", "shadcn/ui"],
     githubUrl: "https://github.com/GabrielCodamo/mp-lista-de-compras-em-react",
     imageUrl: 5,
   },
-  {
-    title: "Tela de Login e Cadastro",
-    description: "Uma aplicação de login e cadastro usando banco de dados.",
-    tags: ["React.js", "Next.js", "Shadcn-UI", "Tailwind", "Next-Auth", "Prisma", "MongoDB"],
-    demoUrl: "https://loginnext-gabrielcodamos-projects.vercel.app",
-    githubUrl: "https://github.com/GabrielCodamo/loginnext",
-    imageUrl: 2
-  },
-  {
-    title: "Lista de Tarefas ",
-    description: "Uma aplicação de lista de tarefas com um banco de dados.",
-    tags: ["React", "Next.js", "Tailwind", "Shadcn-UI", "Prisma", "Zod", "PostegreSql"],
-    imageUrl: 3,
-    demoUrl: "https://todolist-with-database.vercel.app/",
-    githubUrl: "https://github.com/GabrielCodamo/todolist-with-database"
-  }
 ]
 
 export default function Projects() {
@@ -138,7 +137,7 @@ export default function Projects() {
               <SwiperSlide key={index} className="" >
                 <div className="flex justify-center py-3">
                   <ProjectCard
-                    className="flex sm:hidden w-80 h-90 sm:h-full mt-5"
+                    className="flex sm:hidden w-80 h-106 sm:h-full mt-5"
                     title={data.title}
                     tags={data.tags}
                     description={data.description}

@@ -15,7 +15,7 @@ interface ProjectCardProps {
   description?: string
   tags: string[]
   imageUrl: number
-  demoUrl: string
+  demoUrl?: string
   githubUrl: string
   className?: string
 }
@@ -52,19 +52,17 @@ export function ProjectCard({ title, description, tags, imageUrl, demoUrl, githu
             </div>
           </CardContent>
           <CardFooter className={
-            imageUrl === 5
-              ? "flex justify-center"
-              : "flex justify-between"}>
-            <Link href={demoUrl} rel="noopener noreferrer" target="_blank">
-              <Button className={
-                imageUrl === 5
-                  ? "hidden"
-                  : `cursor-pointer text-gray-700 hover:border-orange-600 hover:text-[#f9f9f9] hover:bg-amber-600`
-              } variant="outline" size="sm">
-                <ExternalLink className="mr-2 h-4 w-4" />
-                Demo
-              </Button>
-            </Link>
+            demoUrl
+              ? "flex justify-between"
+              : "flex justify-center"}>
+            {demoUrl && (
+              <Link href={demoUrl} rel="noopener noreferrer" target="_blank">
+                <Button className="cursor-pointer text-gray-700 hover:border-orange-600 hover:text-[#f9f9f9] hover:bg-amber-600" variant="outline" size="sm">
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  Demo
+                </Button>
+              </Link>
+            )}
             <Link href={githubUrl} rel="noopener noreferrer" target="_blank">
               <Button className="cursor-pointer text-gray-700 hover:border-orange-600 hover:text-[#f9f9f9] hover:bg-amber-600" variant="outline" size="sm">
                 <FiGithub className="mr-2 h-4 w-4" />

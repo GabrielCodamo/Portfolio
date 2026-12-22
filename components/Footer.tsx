@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="flex justify-center sm:ml-20 w-full">
           <FooterHidden className="sm:hidden flex" />
           <p className="text-sm hidden sm:flex text-[#f9f9f9] dark:text-[#f9f9f9]">
-            © {new Date().getFullYear()} Gabriel de Paula. All rights reserved.
+            © {new Date().getFullYear()} Gabriel Vieiralves. Todos os direitos reservados.
           </p>
         </div>
         <FooterHidden className="hidden sm:flex" />
