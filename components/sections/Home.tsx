@@ -5,6 +5,7 @@ import imagemportifolio from "../../assets/imagemportifolio.png"
 
 import Image from "next/image";
 import SectionContainer from "@/components/SectionContainer";
+import SectionLink from "@/components/SectionLink";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -52,16 +53,16 @@ export default function HomePage() {
             </div>
             <div className="flex flex-col justify-center items-center lg:items-start">
               <div className="sm:flex gap-2 min-[400px]:flex-row hidden">
-                <Link href="#contact" className="">
+                <SectionLink href="#contact">
                   <Button className="bg-zinc-800 transition duration-700 hover:bg-zinc-800 hover:scale-110 cursor-pointer inline-flex h-10 items-center justify-center rounded-full px-8 text-sm font-medium text-primary-foreground shadow focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
                     Entre em Contato
                   </Button>
-                </Link>
-                <Link href="#projects">
+                </SectionLink>
+                <SectionLink href="#projects">
                   <Button className="bg-transparent hover:scale-110 duration-700 hover:bg-transparent cursor-pointer shadow inline-flex h-10 items-center justify-center rounded-full px-8 text-sm font-medium text-primary-foreground transition  focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
                     Visualize Meus Projetos
                   </Button>
-                </Link>
+                </SectionLink>
               </div>
               <div className="flex gap-4 mt-4 lg:ml-1">
                 <Link href="https://github.com/GabrielCodamo" target="_blank" rel="noreferrer">

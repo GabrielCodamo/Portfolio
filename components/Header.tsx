@@ -1,16 +1,16 @@
 "use client"
 
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 import { motion } from 'framer-motion'
 
-import { useState } from "react"
 import Dropdown, { type NavItem } from "@/components/Dropdown";
+import SectionLink from "@/components/SectionLink";
+import { useActiveSection } from "@/hooks/use-active-section";
 
 const navItems: NavItem[] = [
   {
     title: "Home",
-    href: "#"
+    href: "#home"
   },
   {
     title: "Sobre",
@@ -30,8 +30,12 @@ const navItems: NavItem[] = [
   }
 ]
 
+const sectionIds = navItems.map((item) => item.href.slice(1))
+
 export default function Header() {
-  const [activeItem, setActiveItem] = useState<string>("Home")
+  const activeId = useActiveSection(sectionIds)
+  const activeItem = navItems.find((item) => item.href === `#${activeId}`)?.title ?? "Home"
+
   return (
     <div className=" w-full">
       <header className="fixed z-50 top-0 left-0 right-0 px-4 lg:px-6 h-14 flex items-center justify-center bg-zinc-800 ">
@@ -42,26 +46,25 @@ export default function Header() {
           transition={{ duration: 0.5, delay: 0.2 }}
         >
           <div className="w-full flex justify-between">
-            <Link href="#" className="flex items-center cursor-pointer justify-center"
+            <SectionLink href="#home" className="flex items-center cursor-pointer justify-center"
             >
               <span className="font-bold text-xl text-orange-500">Gabriel</span>
-            </Link>
-            <Dropdown items={navItems} activeItem={activeItem} onSelect={setActiveItem} />
+            </SectionLink>
+            <Dropdown items={navItems} activeItem={activeItem} />
           </div>
           <nav className=" ml-auto h-full hidden sm:flex gap-4 sm:gap-6 items-center justify-center border-orange-500">
             <div className="flex flex-1 items-center justify-end space-x-2 md:justify-center md:space-x-4">
               {navItems.map((item) => (
-                <Link className={cn(
+                <SectionLink className={cn(
                   "relative px-3 py-2 font-medium transition-colors ",
                   activeItem === item.title ? "rounded-full text-orange-500 " : "text-[#f9f9f9]",
                 )}
                   key={item.title}
                   href={item.href}
-                  onClick={() => setActiveItem(item.title)}
                 >
                   {item.title}
                   {activeItem === item.title && <span className="absolute bottom-0 left-0 h-0.5 w-full bg-orange-500 " />}
-                </Link>
+                </SectionLink>
               ))}
             </div>
           </nav>

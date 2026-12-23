@@ -1,21 +1,20 @@
 "use client"
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 
 import FooterHidden from "@/components/Footerhidden";
+import SectionLink from "@/components/SectionLink";
 import { cn } from "@/lib/utils";
 
 export interface NavItem {
   title: string
-  href: string
+  href: `#${string}`
 }
 
 interface DropdownProps {
   items: NavItem[]
   activeItem: string
-  onSelect: (title: string) => void
 }
 
 // Painel desce do header; os links entram um após o outro
@@ -36,7 +35,7 @@ const itemVariants: Variants = {
 // Barras do ícone sanduíche que viram um "X"
 const barClass = "absolute left-0 h-0.5 w-6 rounded-full bg-orange-500"
 
-export default function Dropdown({ items, activeItem, onSelect }: DropdownProps) {
+export default function Dropdown({ items, activeItem }: DropdownProps) {
   const [open, setOpen] = useState(false)
 
   // Fecha com Esc e trava a rolagem da página enquanto o menu está aberto
@@ -119,12 +118,9 @@ export default function Dropdown({ items, activeItem, onSelect }: DropdownProps)
                   const isActive = activeItem === item.title
                   return (
                     <motion.li key={item.title} variants={itemVariants}>
-                      <Link
+                      <SectionLink
                         href={item.href}
-                        onClick={() => {
-                          onSelect(item.title)
-                          setOpen(false)
-                        }}
+                        onClick={() => setOpen(false)}
                         className={cn(
                           "flex items-center gap-4 rounded-xl px-4 py-3 text-base font-semibold transition-colors",
                           isActive
@@ -137,7 +133,7 @@ export default function Dropdown({ items, activeItem, onSelect }: DropdownProps)
                         </span>
                         {item.title}
                         {isActive && <span className="ml-auto h-2 w-2 rounded-full bg-orange-500" />}
-                      </Link>
+                      </SectionLink>
                     </motion.li>
                   )
                 })}
