@@ -19,7 +19,6 @@
   <img src="https://img.shields.io/badge/Framer_Motion-12-0055FF?logo=framer&logoColor=white" alt="Framer Motion" />
 </p>
 
-<!-- Adicione um print do site em docs/preview.png -->
 <p align="center">
   <img src="docs/preview.png" alt="Prévia do portfólio" width="900" />
 </p>
